@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHSHOP | Online Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a href="#" class="logo">TECH<span>SHOP</span></a>
+  <nav><a href="#home">Bosh sahifa</a><a href="#products">Mahsulotlar</a><a href="#about">Biz haqimizda</a></nav>
+  <div class="header-actions">
+    <button id="themeBtn" class="icon-btn">☀️</button>
+    <button id="cartBtn" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+    <button id="adminBtn" class="admin-btn">Admin</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="tag">TECHSHOP ONLINE STORE</p>
+    <h1>Kelajak texnologiyasi <span>shu yerda!</span></h1>
+    <p>Eng yangi telefonlar, noutbuklar va texnikalarni bizdan xarid qiling.</p>
+    <a href="#products" class="main-btn">Xarid qilish →</a>
+  </div>
+  <div class="hero-image">💻</div>
+</section>
+
+<section class="products-section" id="products">
+  <div class="section-heading"><p class="tag">BIZNING MAHSULOTLAR</p><h2>Ommabop mahsulotlar</h2></div>
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Mahsulot qidirish...">
+    <select id="categoryFilter">
+      <option value="all">Barcha kategoriyalar</option>
+      <option value="Telefon">Telefonlar</option>
+      <option value="Noutbuk">Noutbuklar</option>
+      <option value="Aksessuar">Aksessuarlar</option>
+      <option value="Kompyuter">Kompyuterlar</option>
+    </select>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="about" id="about">
+  <h2>Nega aynan TECHSHOP?</h2>
+  <div class="features">
+    <div>🚚<h3>Tez yetkazish</h3><p>Buyurtmangizni tez yetkazamiz.</p></div>
+    <div>🛡️<h3>Mahsulot kafolati</h3><p>Sifatli mahsulotlar.</p></div>
+    <div>💬<h3>Yordam xizmati</h3><p>Savollaringizga javob beramiz.</p></div>
+  </div>
+</section>
+<footer><h2>TECH<span>SHOP</span></h2><p>© 2026 TECHSHOP. Barcha huquqlar himoyalangan.</p></footer>
+
+<div class="modal" id="cartModal"><div class="modal-box">
+  <button class="close-btn" id="closeCart">✕</button><h2>🛒 Savatcham</h2>
+  <div id="cartItems"></div><h3>Jami: <span id="cartTotal">0</span> so'm</h3>
+  <button class="main-btn full-btn" id="orderBtn">Buyurtma berish</button>
+</div></div>
+
+<div class="modal" id="loginModal"><div class="modal-box login-box">
+  <button class="close-btn" id="closeLogin">✕</button><h2>🔐 Admin panel</h2>
+  <p>Admin parolini kiriting</p><input type="password" id="adminPassword" placeholder="Admin paroli">
+  <button class="main-btn full-btn" id="loginBtn">Kirish</button><p id="loginError" class="error"></p>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="modal-box admin-box">
+  <button class="close-btn" id="closeAdmin">✕</button><h2>⚙️ Admin boshqaruv paneli</h2>
+  <div class="stats">
+    <div><p>Mahsulotlar</p><h2 id="productCount">0</h2></div>
+    <div><p>Buyurtmalar</p><h2 id="orderCount">0</h2></div>
+  </div>
+  <h3 id="formTitle">Yangi mahsulot qo‘shish</h3>
+  <form id="productForm">
+    <input type="hidden" id="editId">
+    <input type="text" id="productName" placeholder="Mahsulot nomi" required>
+    <input type="number" id="productPrice" placeholder="Narxi (so'm)" min="1" required>
+    <select id="productCategory" required>
+      <option value="Telefon">Telefon</option><option value="Noutbuk">Noutbuk</option>
+      <option value="Aksessuar">Aksessuar</option><option value="Kompyuter">Kompyuter</option>
+    </select>
+    <input type="text" id="productImage" placeholder="Rasm URL manzili (ixtiyoriy)">
+    <button class="main-btn full-btn" type="submit" id="saveProduct">Mahsulot qo‘shish</button>
+    <button class="cancel-btn full-btn" type="button" id="cancelEdit" hidden>Bekor qilish</button>
+  </form>
+  <h3>Mahsulotlarni boshqarish</h3><div id="adminProducts"></div>
+  <h3>Buyurtmalar</h3><div id="adminOrders"></div>
+  <button class="logout-btn" id="logoutBtn">Admin paneldan chiqish</button>
+</div></div>
+<script src="script.js"></script>
+</body>
+</html>
